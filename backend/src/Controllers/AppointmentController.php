@@ -7,6 +7,7 @@ use App\Core\ApiController;
 use App\Core\Auth;
 use App\Core\HttpException;
 use App\Core\Paginator;
+use App\Core\SlotUnavailableException;
 use App\Core\ValidationException;
 use App\Models\Appointment;
 use App\Models\ClinicSetting;
@@ -157,7 +158,7 @@ final class AppointmentController extends ApiController
         $id = Appointment::create($patientId, (int) $doctor['id'], $date, $time, (int) Auth::id());
         if ($id === null) {
             // Lost a race with another receptionist: the database's unique key caught it.
-            throw new HttpException(409, "Someone else just booked the $time slot. Please choose another.", 'slot_taken');
+            throw new SlotUnavailableException("Someone else just booked the $time slot. Please choose another.");
         }
 
         $this->status(201);
@@ -175,7 +176,7 @@ final class AppointmentController extends ApiController
 
         $newId = Appointment::reschedule($id, (int) $doctor['id'], $date, $time, (int) Auth::id());
         if ($newId === null) {
-            throw new HttpException(409, "The $time slot was just taken. The original appointment was kept - please choose another time.", 'slot_taken');
+            throw new SlotUnavailableException("The $time slot was just taken. The original appointment was kept - please choose another time.");
         }
 
         $this->status(201);
@@ -222,7 +223,7 @@ final class AppointmentController extends ApiController
             throw new ValidationException(['appointment_date' => [$err]], $err);
         }
         if (!$slots->isFree($doctor, $date, $time, $ignore)) {
-            throw new HttpException(409, "The $time slot is no longer available. Please choose another.", 'slot_taken');
+            throw new SlotUnavailableException("The $time slot is no longer available. Please choose another.");
         }
         if (Appointment::patientHasClash($patientId, $date, $time, $ignore)) {
             throw new HttpException(409, 'This patient already has an appointment at that date and time.');
