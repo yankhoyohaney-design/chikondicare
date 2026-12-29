@@ -4,7 +4,7 @@ Web Programming Assignment 1 · **Group 8**
 
 **Backend:** PHP 8.1+ (OOP) REST API · MySQL/MariaDB via PDO prepared statements · Dompdf · PhpSpreadsheet
 **Frontend:** HTML, CSS (Bootstrap 5, Carbon/OpenMRS 3 style) and plain JavaScript modules — no build step
-**Integration:** JSON over HTTP (RESTful API)
+**Integration:** JSON over HTTP (RESTful API) · Git
 
 ---
 
