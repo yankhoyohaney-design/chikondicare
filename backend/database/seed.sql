@@ -21,6 +21,6 @@ INSERT INTO clinic_settings (setting_key, setting_value) VALUES
     ('slot_minutes',       '30'),
     ('working_days',       '1,2,3,4,5'),     -- ISO weekday numbers: Mon=1 ... Sun=7
     ('booking_days_ahead', '30'),
-    ('schema_version',     '4');
+    ('schema_version',     '5');
 -- schema_version: see src/Core/Migrator.php
 INSERT INTO clinic_settings (setting_key, setting_value) VALUES ('display_key', SUBSTRING(SHA2(CONCAT(RAND(), NOW(6)), 256), 1, 24));

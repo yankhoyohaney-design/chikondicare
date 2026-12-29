@@ -283,7 +283,8 @@ CREATE TABLE audit_logs (
     id                  BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     staff_id            INT UNSIGNED NULL,           -- NULL when the username did not exist
     username_attempted  VARCHAR(50)  NOT NULL,
-    action              ENUM('login','logout','login_failed','session_timeout','account_locked','account_unlocked') NOT NULL,
+    action              ENUM('login','logout','login_failed','session_timeout','account_locked','account_unlocked','patient_viewed','record_viewed') NOT NULL,
+    patient_id          INT UNSIGNED NULL,           -- whose record was viewed
     ip_address          VARCHAR(45)  NULL,
     user_agent          VARCHAR(255) NULL,
     created_at          DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,

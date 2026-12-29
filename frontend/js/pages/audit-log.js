@@ -25,7 +25,7 @@ export default async function auditLog(ctx) {
             ${res.data.length ? '' : html`<tr><td colspan="5" class="text-center text-secondary py-4">No activity matches your filters.</td></tr>`}
             ${res.data.map((l) => html`<tr><td class="text-nowrap">${fmtDateTime(l.created_at)}</td><td><code>${l.username_attempted}</code></td>
                 <td>${l.staff_name || html`<span class="text-secondary">Unknown user</span>`}</td>
-                <td><span class="badge text-bg-${l.action_colour}">${l.action_label}</span></td><td class="text-secondary small">${l.ip_address}</td></tr>`)}
+                <td><span class="badge text-bg-${l.action_colour}">${l.action_label}</span>${l.patient_id ? html` <span class="text-secondary small">patient ID ${l.patient_id}</span>` : ''}</td><td class="text-secondary small">${l.ip_address}</td></tr>`)}
             </tbody></table></div></div>
         ${pager(res.meta)}`);
     wireList(ctx, ctx.el.querySelector('#filters'));

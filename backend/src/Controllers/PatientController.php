@@ -9,6 +9,7 @@ use App\Core\HttpException;
 use App\Core\Paginator;
 use App\Core\ValidationException;
 use App\Models\Appointment;
+use App\Models\AuditLog;
 use App\Models\Doctor;
 use App\Models\Patient;
 use App\Models\PatientTimeline;
@@ -48,6 +49,7 @@ final class PatientController extends ApiController
     public function show(int $id): array
     {
         $patient = Patient::find($id) ?? throw new HttpException(404, 'Patient not found.');
+        AuditLog::record(AuditLog::PATIENT_VIEWED, (int) Auth::id(), Auth::user()['username'], $id);
         return [
             'patient'      => $patient + ['age' => Patient::age($patient['date_of_birth'])],
             'kin'          => Patient::nextOfKin($id),

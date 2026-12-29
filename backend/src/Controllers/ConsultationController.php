@@ -10,6 +10,7 @@ use App\Core\Paginator;
 use App\Core\ValidationException;
 use App\Core\Validator;
 use App\Models\Appointment;
+use App\Models\AuditLog;
 use App\Models\ClinicSetting;
 use App\Models\Consultation;
 use App\Models\Medicine;
@@ -183,6 +184,7 @@ final class ConsultationController extends ApiController
         if (Auth::hasRole(Auth::ROLE_DOCTOR)) {
             Auth::authorize(Patient::hasBeenSeenBy($patientId, (int) Auth::doctorId()));
         }
+        AuditLog::record(AuditLog::RECORD_VIEWED, (int) Auth::id(), Auth::user()['username'], $patientId);
         return $patient;
     }
 }

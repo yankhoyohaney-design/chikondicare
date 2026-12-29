@@ -79,7 +79,7 @@ final class DashboardController extends ApiController
                 ];
                 $data['byStatus']       = $db->fetchAll('SELECT status, COUNT(*) AS n FROM appointments WHERE appointment_date = ? GROUP BY status', [$today]);
                 $data['failedLogins']   = AuditLog::count(['action' => 'login_failed', 'date_from' => $today, 'date_to' => $today]);
-                $data['recentActivity'] = AuditLog::search([], 6, 0);
+                $data['recentActivity'] = AuditLog::search(['sign_ins_only' => true], 6, 0);
                 break;
         }
         return $data;

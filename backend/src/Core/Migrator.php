@@ -33,6 +33,11 @@ final class Migrator
             "ALTER TABLE appointments ADD COLUMN called_at DATETIME NULL AFTER checked_in_by",
             "INSERT IGNORE INTO clinic_settings (setting_key, setting_value) VALUES ('display_key', SUBSTRING(SHA2(CONCAT(RAND(), NOW(6)), 256), 1, 24))",
         ],
+        5 => [
+            // Audit of access to patient records and prescriptions
+            "ALTER TABLE audit_logs MODIFY action ENUM('login','logout','login_failed','session_timeout','account_locked','account_unlocked','patient_viewed','record_viewed') NOT NULL",
+            "ALTER TABLE audit_logs ADD COLUMN patient_id INT UNSIGNED NULL AFTER action",
+        ],
     ];
 
     public static function latest(): int

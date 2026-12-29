@@ -6,7 +6,7 @@ namespace App\Models;
 use App\Core\Model;
 
 /**
- * FR-ADM-015: audit trail of staff login and logout activity.
+ * FR-ADM-015: audit trail of staff logins and logouts, and of access to patient records.
  */
 final class AuditLog extends Model
 {
@@ -16,6 +16,8 @@ final class AuditLog extends Model
     public const SESSION_TIMEOUT = 'session_timeout';
     public const ACCOUNT_LOCKED   = 'account_locked';
     public const ACCOUNT_UNLOCKED = 'account_unlocked';
+    public const PATIENT_VIEWED   = 'patient_viewed';
+    public const RECORD_VIEWED    = 'record_viewed';
 
     /** code => [label, badge colour] - one place for every screen that shows the log */
     public const LABELS = [
@@ -25,17 +27,20 @@ final class AuditLog extends Model
         'session_timeout'  => ['Session timeout', 'warning'],
         'account_locked'   => ['Account locked', 'danger'],
         'account_unlocked' => ['Account unlocked', 'info'],
+        'patient_viewed'   => ['Patient record viewed', 'info'],
+        'record_viewed'    => ['Prescriptions viewed', 'info'],
     ];
 
-    public static function record(string $action, ?int $staffId, string $username): void
+    public static function record(string $action, ?int $staffId, string $username, ?int $patientId = null): void
     {
         self::db()->insert(
-            'INSERT INTO audit_logs (staff_id, username_attempted, action, ip_address, user_agent)
-             VALUES (?, ?, ?, ?, ?)',
+            'INSERT INTO audit_logs (staff_id, username_attempted, action, patient_id, ip_address, user_agent)
+             VALUES (?, ?, ?, ?, ?, ?)',
             [
                 $staffId,
                 mb_substr($username, 0, 50),
                 $action,
+                $patientId,
                 $_SERVER['REMOTE_ADDR'] ?? null,
                 isset($_SERVER['HTTP_USER_AGENT']) ? mb_substr($_SERVER['HTTP_USER_AGENT'], 0, 255) : null,
             ]
@@ -69,6 +74,9 @@ final class AuditLog extends Model
     {
         $clauses = [];
         $params  = [];
+        if (!empty($f['sign_ins_only'])) {
+            $clauses[] = "a.action NOT IN ('patient_viewed','record_viewed')";
+        }
         if (!empty($f['username'])) {
             $clauses[] = 'a.username_attempted LIKE :username';
             $params['username'] = '%' . $f['username'] . '%';
