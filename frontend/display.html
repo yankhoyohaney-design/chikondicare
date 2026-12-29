@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Waiting room · ChikondiCare</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/app.css?v=20261218">
+    <link rel="stylesheet" href="assets/css/display.css?v=20261218">
+</head>
+<body class="tv">
+
+<div class="tv-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header class="tv-top">
+    <div class="tv-brand">
+        <span class="tv-mark"><i class="bi bi-heart-pulse-fill"></i></span>
+        <div>
+            <div class="tv-clinic"><span id="tv-clinic-name">ChikondiCare</span></div>
+            <div class="tv-sub">Waiting room &middot; Please wait for your name</div>
+        </div>
+    </div>
+    <div class="tv-clock">
+        <div id="tv-time">--:--</div>
+        <div id="tv-date"></div>
+    </div>
+</header>
+
+<main class="tv-main">
+    <section class="tv-hero" id="tv-hero" aria-live="assertive">
+        <div class="tv-hero-label"><i class="bi bi-megaphone-fill"></i> Now calling</div>
+        <div class="tv-hero-name" id="tv-hero-name">&nbsp;</div>
+        <div class="tv-hero-room" id="tv-hero-room">Patients will be called here</div>
+    </section>
+
+    <section class="tv-side">
+        <div class="tv-panel-title">Recent calls</div>
+        <ol class="tv-calls" id="tv-calls"></ol>
+        <div class="tv-waiting"><span id="tv-waiting">0</span> waiting</div>
+    </section>
+
+    <section class="tv-doctors" id="tv-doctors"></section>
+</main>
+
+<footer class="tv-ticker" aria-hidden="true">
+    <div class="tv-ticker-tag"><i class="bi bi-info-circle-fill"></i> Health tips</div>
+    <div class="tv-ticker-track"><div class="tv-ticker-move">
+        <span>Please keep your patient number card with you. You will need it at check-in and at payment.</span><span>Wash your hands often with soap and clean water for at least 20 seconds.</span><span>Drink safe water: boil it or treat it with chlorine before drinking.</span><span>Sleep under a treated mosquito net every night to prevent malaria.</span><span>Children under five should complete all their vaccinations. Ask us about the schedule.</span><span>Please switch your phone to silent while you wait. Thank you.</span><span>Payment is made at the attendant desk after your consultation.</span><span>Please keep your patient number card with you. You will need it at check-in and at payment.</span><span>Wash your hands often with soap and clean water for at least 20 seconds.</span><span>Drink safe water: boil it or treat it with chlorine before drinking.</span><span>Sleep under a treated mosquito net every night to prevent malaria.</span><span>Children under five should complete all their vaccinations. Ask us about the schedule.</span><span>Please switch your phone to silent while you wait. Thank you.</span><span>Payment is made at the attendant desk after your consultation.</span>
+    </div></div>
+</footer>
+
+<div class="tv-start" id="tv-start">
+    <button type="button" id="tv-start-btn">
+        <i class="bi bi-play-circle-fill"></i>
+        <span>Start waiting-room display</span>
+        <small>Turns on sound and full screen. Press F11 if full screen does not start.</small>
+    </button>
+</div>
+
+<div class="tv-offline" id="tv-offline" hidden><i class="bi bi-wifi-off"></i> Reconnecting…</div>
+
+<div class="tv-offline" id="tv-key-error" hidden><i class="bi bi-shield-exclamation"></i> This display link is not valid. Copy the current link from Clinic settings.</div>
+<script type="module" src="js/display.js"></script>
+</body>
+</html>

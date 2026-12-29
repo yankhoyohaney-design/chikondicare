@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070b0b">
+    <title>Log in · ChikondiCare</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/app.css?v=20261218">
+</head>
+<body class="cc-guest">
+<div class="cc-stage">
+    <div class="cc-stage-brand">
+        <span class="cc-brand-mark"><i class="bi bi-heart-pulse"></i></span>
+        ChikondiCare
+    </div>
+    <svg class="cc-ecg" viewBox="0 0 1600 220" preserveAspectRatio="none" aria-hidden="true">
+        <path class="trace-bg" pathLength="1000"/>
+        <path class="trace draw-in" pathLength="1000"/>
+        <path class="trace" pathLength="1000"/>
+    </svg>
+
+    <section class="cc-glass" aria-labelledby="login-title">
+        <h1 id="login-title">Welcome back</h1>
+        <p class="lead-sm">Log in with the username your administrator gave you.</p>
+        <div id="login-alert"></div>
+        <form id="login-form" novalidate>
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" class="form-control" id="username" name="username" autocomplete="username" maxlength="50" required autofocus>
+            </div>
+            <div class="mb-4">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                    <input type="password" class="form-control" id="password" name="password" autocomplete="current-password" required>
+                    <button class="cc-eye" type="button" aria-label="Show password" id="eye"><i class="bi bi-eye"></i></button>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg w-100 d-flex justify-content-between align-items-center">
+                Log in <i class="bi bi-arrow-right"></i>
+            </button>
+        </form>
+        <p class="help mt-4 mb-0"><i class="bi bi-shield-lock me-1"></i>Forgot your password? Ask the system administrator to reset it.</p>
+    </section>
+
+    <div class="cc-stage-foot">Community Health Centre &middot; Authorised staff only &middot; All sign-ins are recorded</div>
+</div>
+<script type="module" src="js/login.js"></script>
+</body>
+</html>

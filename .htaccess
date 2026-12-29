@@ -1,0 +1,11 @@
+# The project folder sits inside htdocs. Only two parts may be reached from a browser:
+#   frontend/        the HTML/CSS/JS app
+#   backend/public/  the REST API entry point (/backend/public/api/...)
+# Everything else (backend code, config, database scripts, libraries, the installer) is refused.
+# Opening /chikondicare/ shows index.html, which forwards to frontend/.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?!frontend/|backend/public/|index\.html$|$) - [F,L]
+</IfModule>
+
+Options -Indexes

@@ -1,0 +1,90 @@
+/* ChikondiCare waiting-room TV screen. Sized in vw/vh so it fills any TV. */
+
+body.tv {
+    margin: 0; height: 100vh; overflow: hidden;
+    background: #061010; color: #f4f4f4;
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr);
+}
+
+/* Slow drifting colour behind everything */
+.tv-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.tv-bg span { position: absolute; width: 60vw; height: 60vw; border-radius: 50%; filter: blur(9vw); opacity: .32; animation: tv-drift 28s ease-in-out infinite alternate; }
+.tv-bg span:nth-child(1) { background: #007d79; top: -25vw; left: -15vw; }
+.tv-bg span:nth-child(2) { background: #0f62fe; bottom: -35vw; right: -20vw; animation-delay: -9s; opacity: .22; }
+.tv-bg span:nth-child(3) { background: #08bdba; top: 30vh; left: 40vw; width: 30vw; height: 30vw; animation-delay: -16s; opacity: .14; }
+@keyframes tv-drift { to { transform: translate(6vw, 4vh) scale(1.12); } }
+.tv-top, .tv-main, .tv-ticker { position: relative; z-index: 1; }
+
+/* Header */
+.tv-top { display: flex; justify-content: space-between; align-items: center; padding: 2.2vh 3vw; border-bottom: 1px solid rgba(255,255,255,.08); background: rgba(0,0,0,.25); backdrop-filter: blur(8px); }
+.tv-brand { display: flex; align-items: center; gap: 1.2vw; }
+.tv-mark { width: 5.4vh; height: 5.4vh; display: grid; place-items: center; background: #007d79; font-size: 3vh; color: #fff; }
+.tv-clinic { font-size: 3.2vh; font-weight: 600; letter-spacing: -.01em; }
+.tv-sub { font-size: 1.9vh; color: #a8b8b8; }
+.tv-clock { text-align: right; }
+#tv-time { font-size: 6.4vh; font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; }
+#tv-date { font-size: 1.9vh; color: #a8b8b8; margin-top: .6vh; }
+
+/* Layout */
+.tv-main { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 2.4vh 2vw; padding: 3vh 3vw; min-height: 0; }
+
+/* Hero: the latest call */
+.tv-hero { position: relative; overflow: hidden; padding: 2.6vh 3vw 2.8vh; background: linear-gradient(120deg, rgba(0,125,121,.55), rgba(0,67,206,.35)); border: 1px solid rgba(255,255,255,.12); }
+.tv-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.22) 50%, transparent 70%); transform: translateX(-100%); }
+.tv-hero.is-calling { animation: tv-call 1.4s ease-out 2; }
+.tv-hero.is-calling::after { animation: tv-sweep 1.4s ease-out 2; }
+@keyframes tv-call { 0% { box-shadow: 0 0 0 0 rgba(8,189,186,.8); background-color: rgba(8,189,186,.35); } 100% { box-shadow: 0 0 0 3vh rgba(8,189,186,0); } }
+@keyframes tv-sweep { to { transform: translateX(100%); } }
+.tv-hero-label { font-size: 2.2vh; text-transform: uppercase; letter-spacing: .18em; color: #9ef0f0; }
+.tv-hero-name { font-size: 9vh; font-weight: 600; line-height: 1.05; letter-spacing: -.02em; margin: 1.2vh 0 .8vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tv-hero-room { font-size: 3.6vh; color: #e0f4f4; }
+
+/* Recent calls */
+.tv-side { grid-row: span 2; display: flex; flex-direction: column; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); padding: 2.6vh 1.6vw; min-height: 0; }
+.tv-panel-title { font-size: 1.9vh; text-transform: uppercase; letter-spacing: .14em; color: #a8b8b8; margin-bottom: 1.4vh; }
+.tv-calls { list-style: none; margin: 0; padding: 0; flex: 1; overflow: hidden; }
+.tv-calls li { display: flex; justify-content: space-between; gap: 1vw; padding: 1.6vh 0; border-bottom: 1px solid rgba(255,255,255,.07); font-size: 2.8vh; animation: tv-in .5s ease-out; }
+.tv-calls li.is-latest { color: #9ef0f0; font-weight: 600; }
+.tv-calls .tv-call-room { color: #a8b8b8; white-space: nowrap; }
+.tv-calls li.is-latest .tv-call-room { color: #9ef0f0; }
+.tv-calls .tv-empty { color: #6f8080; justify-content: center; border: 0; }
+.tv-waiting { margin-top: 2vh; padding-top: 2vh; border-top: 1px solid rgba(255,255,255,.12); font-size: 2.4vh; color: #a8b8b8; }
+.tv-waiting span { font-size: 5vh; font-weight: 600; color: #fff; margin-right: .5vw; font-variant-numeric: tabular-nums; }
+@keyframes tv-in { from { opacity: 0; transform: translateY(-1vh); } }
+
+/* Doctor cards */
+.tv-doctors { display: grid; grid-template-columns: repeat(auto-fit, minmax(17vw, 1fr)); gap: 1.4vh 1vw; align-content: start; overflow: hidden; min-height: 0; }
+.tv-doc { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); border-top: .5vh solid #4d5f5f; padding: 1.6vh 1.1vw; display: flex; flex-direction: column; gap: 1vh; }
+.tv-doc.is-busy { border-top-color: #08bdba; }
+.tv-doc-head { display: flex; align-items: baseline; gap: .8vw; min-width: 0; }
+.tv-doc-room { flex: none; white-space: nowrap; font-size: 1.8vh; font-weight: 600; background: #007d79; padding: .3vh .6vw; }
+.tv-doc-name { font-size: 2.2vh; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tv-doc-label { display: block; font-size: 1.4vh; text-transform: uppercase; letter-spacing: .12em; color: #8da0a0; margin-bottom: .3vh; }
+.tv-doc-patient { font-size: 2.7vh; font-weight: 500; }
+.tv-doc-next { display: flex; flex-wrap: wrap; gap: .6vh .5vw; align-items: center; max-height: 5.6vh; overflow: hidden; }
+.tv-doc-next .tv-doc-label { width: 100%; }
+.tv-chip { font-size: 1.8vh; white-space: nowrap; background: rgba(255,255,255,.08); padding: .4vh .6vw; }
+.tv-doc-muted { font-size: 1.9vh; color: #6f8080; }
+.tv-doc-foot { display: flex; justify-content: space-between; font-size: 1.6vh; color: #8da0a0; margin-top: auto; }
+
+/* Ticker */
+.tv-ticker { min-width: 0; display: flex; align-items: stretch; background: rgba(0,0,0,.45); border-top: 1px solid rgba(255,255,255,.08); font-size: 2.3vh; }
+.tv-ticker-tag { flex: none; background: #007d79; padding: 1.6vh 1.6vw; font-weight: 600; white-space: nowrap; }
+.tv-ticker-track { overflow: hidden; flex: 1; min-width: 0; display: flex; align-items: center; }
+.tv-ticker-move { display: flex; gap: 6vw; white-space: nowrap; padding-left: 4vw; animation: tv-ticker 120s linear infinite; }
+@keyframes tv-ticker { to { transform: translateX(-50%); } }
+
+/* Start overlay + offline badge */
+.tv-start { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; background: rgba(3,8,8,.78); backdrop-filter: blur(6px); transition: opacity .5s; }
+.tv-start.is-gone { opacity: 0; pointer-events: none; }
+.tv-start button { display: grid; justify-items: center; gap: 1.2vh; background: none; border: 1px solid rgba(255,255,255,.2); color: #fff; padding: 5vh 5vw; cursor: pointer; font: inherit; }
+.tv-start button:hover { background: rgba(0,125,121,.35); }
+.tv-start i { font-size: 10vh; color: #08bdba; }
+.tv-start span { font-size: 3.4vh; font-weight: 600; }
+.tv-start small { font-size: 1.8vh; color: #a8b8b8; }
+.tv-offline { position: fixed; top: 2vh; left: 50%; transform: translateX(-50%); z-index: 6; background: #da1e28; padding: .8vh 1.4vw; font-size: 2vh; }
+
+@media (prefers-reduced-motion: reduce) {
+    .tv-bg span, .tv-ticker-move, .tv-hero.is-calling, .tv-hero.is-calling::after { animation: none !important; }
+}
