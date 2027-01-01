@@ -9,7 +9,8 @@ import { html, render, fmtTime, fmtDateTime, statusBadge, cap, ageFrom, countUp,
 import { every, keysIn, markNew, chime } from '../core/live.js';
 
 const ACTIONS = {
-    receptionist: html`<a href="#/appointments/book" class="btn btn-primary"><i class="bi bi-calendar-plus me-1"></i>Book appointment</a>`,
+    receptionist: html`<a href="${api.fileUrl('/doctors/visiting-schedule.pdf')}" class="btn btn-outline-danger" download><i class="bi bi-file-earmark-pdf me-1"></i>Visiting schedule (PDF)</a>
+                    <a href="#/appointments/book" class="btn btn-primary"><i class="bi bi-calendar-plus me-1"></i>Book appointment</a>`,
     attendant: html`<a href="#/patients/new" class="btn btn-outline-primary"><i class="bi bi-person-plus me-1"></i>Register patient</a>
                     <a href="#/checkin" class="btn btn-primary"><i class="bi bi-person-check me-1"></i>Check in a patient</a>`,
     doctor: html`<a href="#/consultations" class="btn btn-primary"><i class="bi bi-clipboard2-pulse me-1"></i>Open my queue</a>`,

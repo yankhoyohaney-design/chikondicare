@@ -25,6 +25,7 @@ $router->post('/staff/{id}/unlock',         [StaffController::class, 'unlock'], 
 $router->delete('/staff/{id}',              [StaffController::class, 'destroy'],       $A);
 
 $router->get('/doctors/active',             [DoctorController::class, 'active'],       []);   // drop-downs for any staff
+$router->get('/doctors/visiting-schedule.pdf', [DoctorController::class, 'visitingSchedulePdf'], [Auth::ROLE_ADMIN, Auth::ROLE_RECEPTIONIST]);
 $router->get('/doctors',                    [DoctorController::class, 'index'],        $A);
 $router->post('/doctors',                   [DoctorController::class, 'store'],        $A);
 $router->get('/doctors/{id}',               [DoctorController::class, 'show'],         $A);
