@@ -34,17 +34,18 @@
 
 <table class="list">
     <thead>
-    <tr><th style="width:22px">#</th><th>Doctor</th><th>Consulting room</th><th>Next visit date</th><th>Start time</th><th>Duration</th></tr>
+    <tr><th style="width:22px">#</th><th>Doctor</th><th>Telephone</th><th>Consulting room</th><th>Next visit date</th><th>Start time</th><th>Duration</th></tr>
     </thead>
     <tbody>
     <?php if (!$doctors): ?>
-        <tr><td colspan="6" class="empty">No active visiting doctors.</td></tr>
+        <tr><td colspan="7" class="empty">No active visiting doctors.</td></tr>
     <?php endif; ?>
     <?php foreach ($doctors as $i => $d): ?>
         <?php $upcoming = $d['next_visit_date'] && $d['next_visit_date'] >= date('Y-m-d'); ?>
         <tr class="<?= $i % 2 ? 'alt' : '' ?>">
             <td><?= $i + 1 ?></td>
             <td><strong><?= e($d['name']) ?></strong> (<?= e($d['doctor_number']) ?>)</td>
+            <td><?= e($d['phone']) ?></td>
             <td><?= e($d['consulting_room']) ?></td>
             <td><?= $upcoming ? e(date('D, j M Y', strtotime($d['next_visit_date']))) : 'Not scheduled' ?></td>
             <td><?= $upcoming ? e(fmt_time($d['next_visit_start'])) : '—' ?></td>
