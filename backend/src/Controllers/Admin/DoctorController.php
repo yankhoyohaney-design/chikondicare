@@ -7,8 +7,10 @@ use App\Core\ApiController;
 use App\Core\HttpException;
 use App\Core\Paginator;
 use App\Core\ValidationException;
+use App\Models\ClinicSetting;
 use App\Models\Doctor;
 use App\Models\Staff;
+use App\Reports\Pdf;
 
 /**
  * Doctors (FR-ADM-006..011), including visiting-doctor schedules and away periods. Owner: Sharon.
@@ -41,6 +43,15 @@ final class DoctorController extends ApiController
     public function active(): array
     {
         return ['data' => Doctor::allActive()];
+    }
+
+    /** GET /api/doctors/visiting-schedule.pdf - downloads the visiting doctor schedule. */
+    public function visitingSchedulePdf(): void
+    {
+        Pdf::stream('reports/visiting_doctors_pdf', [
+            'doctors'    => Doctor::visitingSchedule(),
+            'clinicName' => ClinicSetting::clinicName(),
+        ], 'visiting-doctor-schedule_' . date('Y-m-d') . '.pdf', 'portrait', true);
     }
 
     public function show(int $id): array

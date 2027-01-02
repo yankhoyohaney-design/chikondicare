@@ -13,7 +13,7 @@ Web Programming Assignment 1 · **Group 8**
 | Member | Reg. no. | Module | Requirements | Report |
 |---|---|---|---|---|
 | Yankho Yohane | BICT4224 | Core (REST framework, login, access control), **Appointments**, live updates, waiting-room screen, Ctrl+K | FR-AUTH, FR-APP, FR-SRCH | Daily appointment list (PDF + Excel) |
-| Sharon Banda | BSDS0524 | **System administration**: staff, roles, doctors, medicines, fees, clinic settings | FR-ADM | — |
+| Sharon Banda | BSDS0524 | **System administration**: staff, roles, doctors, medicines, fees, clinic settings | FR-ADM | Visiting doctor schedule (PDF) |
 | Grace Moyo | BICT3024 | **Patients, check-in, payments** (Attendant) | FR-PAT, FR-CHK, FR-PAY | Payment receipt (PDF) |
 | Isaac Nkhata | BSDS3424 | **Consultations & prescriptions** (Doctor) | FR-CON | Patient prescription record (PDF) |
 
@@ -108,7 +108,7 @@ Every error has the same JSON shape: `{"error": "message", "code": "…", "error
 
 ---
 
-## API reference (71 endpoints)
+## API reference (72 endpoints)
 
 All paths start with `/chikondicare/backend/public`.
 **Login session, dashboard, search, display, audit (Yankho)**
@@ -192,6 +192,7 @@ All paths start with `/chikondicare/backend/public`.
 | `DELETE` | `/api/staff/{id}` | admin |
 | `GET` | `/api/doctors/active` | any staff |
 | `GET` | `/api/doctors` | admin |
+| `GET` | `/api/doctors/visiting-schedule.pdf` | receptionist, admin |
 | `POST` | `/api/doctors` | admin |
 | `GET` | `/api/doctors/{id}` | admin |
 | `PUT` | `/api/doctors/{id}` | admin |
