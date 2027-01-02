@@ -18,7 +18,10 @@ export async function list(ctx) {
     const res = await api.get('/doctors', q);
     render(ctx.el, html`
         ${pageHead('Doctors', 'Full-time and visiting doctors, rooms and schedules',
-            html`<a href="#/admin/doctors/new" class="btn btn-primary"><i class="bi bi-person-badge me-1"></i>Register doctor</a>`)}
+            html`<div class="d-flex flex-wrap gap-2">
+                <a href="${api.fileUrl('/doctors/visiting-schedule.pdf')}" class="btn btn-outline-danger" download><i class="bi bi-file-earmark-pdf me-1"></i>Visiting schedule (PDF)</a>
+                <a href="#/admin/doctors/new" class="btn btn-primary"><i class="bi bi-person-badge me-1"></i>Register doctor</a>
+            </div>`)}
         <div class="card mb-3"><div class="card-body"><form class="row g-2 align-items-end" id="filters">
             <div class="col-md-5"><label class="form-label small" for="q">Name or doctor number</label><input type="search" class="form-control" id="q" name="q" value="${q.q || ''}"></div>
             <div class="col-md-3"><label class="form-label small" for="type">Type</label>

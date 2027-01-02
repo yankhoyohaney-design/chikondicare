@@ -30,6 +30,16 @@ final class Doctor extends Model
         return self::db()->fetchAll(self::SELECT . ' WHERE d.is_active = 1 AND s.is_active = 1 ORDER BY s.last_name, s.first_name');
     }
 
+    /** Active visiting doctors, soonest visit first; past or missing dates go last. */
+    public static function visitingSchedule(): array
+    {
+        return self::db()->fetchAll(
+            self::SELECT . " WHERE d.employment_type = 'visiting' AND d.is_active = 1 AND s.is_active = 1
+              ORDER BY COALESCE(v.next_visit_date < ?, 1), v.next_visit_date, v.next_visit_start, s.last_name",
+            [date('Y-m-d')]
+        );
+    }
+
     /** Is the doctor marked away (leave, training...) on this date? Returns the reason or null. */
     public static function unavailabilityOn(int $doctorId, string $date): ?string
     {
