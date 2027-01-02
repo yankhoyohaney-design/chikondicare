@@ -236,5 +236,15 @@ final class Patient extends Model
     public static function age(string $dob): int
     {
         return (new \DateTime($dob))->diff(new \DateTime('today'))->y;
+    }    public static function forDoctor(int $doctorId): array
+    {
+        return self::db()->fetchAll(
+            'SELECT p.patient_number, p.first_name, p.last_name, p.gender, p.date_of_birth, p.phone
+             FROM patients p
+             WHERE p.registered_doctor_id = ?
+             ORDER BY p.last_name ASC, p.first_name ASC',
+            [$doctorId]
+        );
     }
+
 }

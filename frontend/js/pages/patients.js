@@ -30,7 +30,8 @@ export async function list(ctx) {
                     <select class="form-select" id="doctor_id" name="doctor_id">${options(docs.data, 'id', 'name', q.doctor_id, 'All doctors')}</select></div>
                 <div class="col-lg-2 col-md-4 d-flex gap-2">
                     <button class="btn btn-primary flex-fill"><i class="bi bi-search me-1"></i>Search</button>
-                    <button class="btn btn-outline-secondary" data-clear title="Clear"><i class="bi bi-x-lg"></i></button></div>
+                    <button class="btn btn-outline-secondary" data-clear title="Clear"><i class="bi bi-x-lg"></i></button>${(ctx.user.role === 'doctor' || q.doctor_id) ? html`<a href="${api.fileUrl('/patients/doctor.xlsx', ctx.user.role === 'doctor' ? {} : { doctor_id: q.doctor_id })}" class="btn btn-outline-success" title="Export Excel"><i class="bi bi-file-earmark-excel"></i></a>` : ''}
+</div>
             </form>
         </div></div>
         <div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0">

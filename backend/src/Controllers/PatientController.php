@@ -13,6 +13,8 @@ use App\Models\AuditLog;
 use App\Models\Doctor;
 use App\Models\Patient;
 use App\Models\PatientTimeline;
+use App\Reports\Excel;
+
 
 /**
  * Patients REST resource (FR-PAT-001..015, FR-SRCH-001, 007, 010, 011). Owner: Grace.
@@ -141,4 +143,34 @@ final class PatientController extends ApiController
         $name = preg_replace('/\s+/', ' ', trim($name));
         return mb_convert_case(mb_strtolower($name), MB_CASE_TITLE, 'UTF-8');
     }
-}
+
+}    /** GET /api/patients/doctor.xlsx — Excel patient list per doctor (Admin or own doctor only). */
+    public function doctorExcel(): void
+    {
+        $doctorId = Auth::hasRole(Auth::ROLE_DOCTOR)
+            ? (int) Auth::doctorId()
+            : (int) $this->query('doctor_id');
+
+        $doctor = $doctorId ? Doctor::find($doctorId) : null;
+        $doctor ?? throw new HttpException(404, 'Choose a doctor first.');
+
+        $rows = Patient::forDoctor((int) $doctor['id']);
+
+        $data = [];
+        foreach ($rows as $r) {
+            $data[] = [
+                $r['patient_number'] ?? '',
+                trim(($r['first_name'] ?? '') . ' ' . ($r['last_name'] ?? '')),
+                $r['gender'] ?? '',
+                $r['date_of_birth'] ?? '',
+                (string) ($r['phone'] ?? ''),
+            ];
+        }
+
+        Excel::download(
+            ['Patient Number', 'Name', 'Gender', 'Date of Birth', 'Phone'],
+            $data,
+            "doctor-patients_{$doctor['doctor_number']}.xlsx"
+        );
+    }
+
